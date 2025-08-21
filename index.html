@@ -1,1 +1,504 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PROA Inside — XOXO</title>
+<meta name="description" content="Onde os bugs são menores que os babados. XOXO.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg-1:#070816; /* azul quase preto */
+--bg-2:#0e1030; /* azul escuro */
+--ink-1:#e8e7ff; /* texto principal */
+--ink-2:#b9b6ff; /* texto suave */
+--accent-1:#7c3aed; /* roxo violeta */
+--accent-2:#3b82f6; /* azul vivo */
+--accent-3:#c084fc; /* roxo claro */
+--card:#101233cc; /* glass card */
+--stroke:#2a2e63;
+--glow: 0 0 20px rgba(124,58,237,.35), 0 0 40px rgba(59,130,246,.25);
+--radius-xl:22px;
+--radius-lg:16px;
+--radius-md:12px;
+--shadow-lg: 0 10px 40px rgba(0,0,0,.45);
+--grad-ink: linear-gradient(92deg, var(--accent-3) 0%, #fff 45%, var(--accent-2) 100%);
+--grad-brand: radial-gradient(1200px 600px at 10% 0%, rgba(124,58,237,.12) 0%, transparent 55%),
+radial-gradient(900px 500px at 90% 10%, rgba(59,130,246,.12) 0%, transparent 60%),
+linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+--pill-grad: linear-gradient(90deg, rgba(124,58,237,.6), rgba(59,130,246,.6));
+}
+* { box-sizing: border-box }
+html,body { margin:0; padding:0; background:var(--grad-brand); color:var(--ink-1); font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+a{ color:inherit; text-decoration:none }
+.wrap { max-width:1160px; margin:0 auto; padding:24px; }
 
+/* Top bar */
+.topbar {
+position:sticky; top:0; z-index:30;
+backdrop-filter: blur(10px);
+background: rgba(7,8,22,.6);
+border-bottom:1px solid #1a1f4a;
+}
+.brand {
+display:flex; align-items:center; gap:14px; padding:14px 0;
+}
+.brand-badge {
+width:38px; height:38px; border-radius:12px;
+background: conic-gradient(from 210deg, var(--accent-1), var(--accent-2), var(--accent-3), var(--accent-1));
+filter: drop-shadow(0 6px 22px rgba(124,58,237,.35));
+position:relative;
+}
+.brand-badge::after{
+content:"✦"; position:absolute; inset:0; display:grid; place-items:center;
+color:#0b0c22; font-weight:900;
+}
+.brand h1{
+font-family: Cinzel, serif;
+font-size: clamp(20px, 3vw, 28px);
+letter-spacing:.5px; margin:0;
+background: var(--grad-ink); -webkit-background-clip:text; background-clip:text; color: transparent;
+text-shadow: var(--glow);
+}
+.tagline { margin:0; color:var(--ink-2); font-size:13px }
+.nav {
+display:flex; gap:10px; margin-left:auto;
+}
+.pill {
+padding:10px 14px; border-radius:999px;
+background: rgba(16,18,51,.6); border:1px solid var(--stroke);
+font-weight:600; font-size:13px; letter-spacing:.2px;
+transition:.25s ease; backdrop-filter: blur(6px);
+}
+.pill:hover { transform: translateY(-1px); box-shadow: var(--glow); border-color: #3a3f7a }
+
+/* Hero */
+.hero {
+display:grid; grid-template-columns: 1.2fr .8fr; gap:22px; align-items:stretch; margin:26px 0 14px;
+}
+.hero .panel {
+background: var(--card); border:1px solid var(--stroke); border-radius: var(--radius-xl);
+box-shadow: var(--shadow-lg); position:relative; overflow:hidden;
+}
+.hero .panel::before{
+content:""; position:absolute; inset:-2px; border-radius:inherit;
+background: radial-gradient(500px 140px at 30% -10%, rgba(124,58,237,.22), transparent 45%),
+radial-gradient(500px 140px at 80% -10%, rgba(59,130,246,.22), transparent 50%);
+pointer-events:none;
+}
+.hero-copy { padding:26px; display:flex; flex-direction:column; gap:14px }
+.kicker { font-size:12px; letter-spacing:.3em; text-transform:uppercase; color:var(--ink-2) }
+.hed {
+font-family: Cinzel, serif;
+font-size: clamp(26px, 4.4vw, 44px);
+line-height:1.05; margin:4px 0 2px;
+background: var(--grad-ink); -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.dek { color:#d8d7ff; opacity:.92 }
+.byline { font-size:12px; color:var(--ink-2) }
+.whisper {
+margin-top:auto; font-style:italic; font-size:14px; color:#cfcfff;
+border-left:3px solid rgba(200,180,255,.25); padding-left:12px;
+}
+.tipform {
+padding:20px; display:flex; flex-direction:column; gap:12px;
+}
+.input, .textarea {
+width:100%; background:#0a0d2a; border:1px solid #1f2353; color:var(--ink-1);
+border-radius:12px; padding:12px 14px; outline:none; transition:.25s; font-size:14px;
+}
+.input:focus, .textarea:focus { border-color:#4951c5; box-shadow:0 0 0 3px rgba(73,81,197,.18) }
+.textarea{ min-height:116px; resize:vertical }
+.submit {
+align-self:flex-start; padding:12px 16px; border-radius:12px; border:1px solid #3d2b86;
+background: var(--pill-grad); color:#fff; font-weight:800; letter-spacing:.4px;
+cursor:pointer; transition:.25s ease; text-transform:uppercase; font-size:12px;
+}
+.submit:hover{ transform:translateY(-1px); box-shadow: var(--glow); }
+
+/* Grid de fofocas */
+.grid {
+display:grid; grid-template-columns: repeat(12, 1fr); gap:18px; margin:18px 0 26px;
+}
+.scoop-card{
+grid-column: span 6; background: var(--card); border:1px solid var(--stroke);
+border-radius: var(--radius-lg); padding:18px; position:relative; overflow:hidden;
+transition:.25s ease; box-shadow: var(--shadow-lg);
+}
+.scoop-card:hover{ transform: translateY(-3px); box-shadow: 0 16px 60px rgba(20,16,80,.35); border-color:#3a3f7a }
+.scoop-eyebrow{ font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-2); }
+.scoop-title{
+font-family: Cinzel, serif; font-size: clamp(18px, 2.2vw, 24px); margin:6px 0 8px;
+}
+.scoop-meta{ display:flex; gap:8px; align-items:center; font-size:12px; color:var(--ink-2); }
+.dot{ width:6px; height:6px; border-radius:50%; background:linear-gradient(90deg,var(--accent-1),var(--accent-2)); display:inline-block }
+.scoop-body{ color:#e9e8ff; line-height:1.55; margin-top:8px }
+.scoop-tag{
+position:absolute; top:14px; right:14px; font-size:11px; font-weight:800; letter-spacing:.08em;
+padding:8px 10px; border-radius:999px; border:1px solid #2d3172; background: rgba(18,20,60,.7);
+box-shadow: var(--glow);
+}
+.scoop-footer{
+margin-top:12px; display:flex; align-items:center; justify-content:space-between; gap:10px;
+border-top:1px dashed #2a2e63; padding-top:10px; color:var(--ink-2); font-size:12px;
+}
+.xoxo { font-family: Cinzel, serif; letter-spacing:.06em; }
+.readmore{
+color:#d9d7ff; font-weight:700; border-bottom:1px dashed rgba(216,215,255,.4);
+}
+.readmore:hover{ color:#fff; border-color:#fff }
+
+/* “Quem sou eu?” */
+.identity {
+background: linear-gradient(180deg, rgba(124,58,237,.08), rgba(59,130,246,.08));
+border:1px solid #2b2f6c; border-radius: var(--radius-xl); padding:22px; margin:8px 0 38px;
+position:relative; overflow:hidden;
+}
+.identity h3{ margin:0 0 6px; font-family: Cinzel, serif; }
+.mask {
+font-style: italic; color:#efeaff; opacity:.9;
+}
+.hint{
+margin-top:10px; font-size:13px; color:var(--ink-2);
+}
+
+/* Rodapé */
+footer{
+border-top:1px solid #1a1f4a; padding:22px 0; color:var(--ink-2); font-size:13px;
+display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+}
+.badge-gg{
+padding:8px 12px; border:1px solid #2d3172; border-radius:999px; background: rgba(16,18,51,.6);
+font-weight:700;
+}
+
+/* responsivo */
+@media (max-width: 980px){
+.hero { grid-template-columns: 1fr; }
+.scoop-card{ grid-column: span 12; }
+}
+@media (max-width: 520px){
+.nav { display:none }
+.wrap{ padding:16px }
+.hed{ font-size: clamp(22px, 8vw, 40px) }
+}
+</style>
+</head>
+<body>
+<!-- topo -->
+<div class="topbar">
+<div class="wrap" style="display:flex; align-items:center; gap:14px;">
+<div class="brand">
+<div class="brand-badge" aria-hidden="true"></div>
+<div>
+<h1>PROA Inside</h1>
+<p class="tagline">“Se tem print, tem post.” — XOXO</p>
+</div>
+</div>
+<nav class="nav">
+<a class="pill" href="#scoops">Fofocas de Hoje</a>
+<a class="pill" href="#envie">Envie seu Babado</a>
+<a class="pill" href="#quem-sou">Quem Publica?</a>
+</nav>
+</div>
+</div>
+
+<main class="wrap">
+<!-- hero -->
+<section class="hero">
+<article class="panel">
+<div class="hero-copy">
+<span class="kicker">edição especial — java & intrigas</span>
+<h2 class="hed">Upper South Side do PROA pegando fogo 🔥</h2>
+<p class="dek">Enquanto a turma compila, a cidade sussurra. E quando chega no meu ouvido, vira manchete. Não pergunte como eu sei — vocês mandam, eu publico.</p>
+<p class="byline">por <strong>???</strong> — alguém que senta bem perto de você.</p>
+<p class="whisper">“Boatos voam mais rápido que push no Git. Eu só organizo o feed.” — <span class="xoxo">XOXO</span></p>
+</div>
+</article>
+
+<!-- tip line -->
+<aside id="envie" class="panel" aria-labelledby="tipline">
+<form class="tipform" onsubmit="event.preventDefault(); alert('Recebido. Se for bom, vira manchete. XOXO');">
+<h3 id="tipline" style="margin:0 0 6px; font-family:Cinzel,serif;">Envie seu Babado (anônimo)</h3>
+<input class="input" type="text" placeholder="Quem? (ex: Rafael, Ágata...)" aria-label="Quem é?" />
+<textarea class="textarea" placeholder="O que aconteceu? Conte tudo com datas e prints 👀" aria-label="O que aconteceu?"></textarea>
+<button class="submit" type="submit">Enviar fofoca</button>
+<small style="color:var(--ink-2)">*eu só sei porque vocês me contam ;)</small>
+</form>
+</aside>
+</section>
+
+<!-- grid de scoops -->
+<section id="scoops" class="grid" aria-label="Fofocas recentes">
+<!-- EXEMPLOS — duplique os .scoop-card para novos posts -->
+<article class="scoop-card">
+<span class="scoop-tag">Exclusivo</span>
+<span class="scoop-eyebrow">flagra nº 1</span>
+<h3 class="scoop-title">Rafael e o “poliamor” em modo debug</h3>
+<div class="scoop-meta"><span class="dot"></span><span>2 min atrás</span>•<span>Fonte: DM anônimo</span></div>
+<p class="scoop-body">
+Nosso <em>nerdola</em> favorito foi visto com <strong>dois contatos salvos como “Amor ❤️”</strong>.
+Backup sentimental ou branch paralelo? A turma comenta, eu apenas versiono.
+</p>
+<div class="scoop-footer">
+<span class="xoxo">XOXO</span>
+<a class="readmore" href="#quem-sou">“Quem publica isso?”</a>
+</div>
+</article>
+
+<article class="scoop-card">
+<span class="scoop-tag">Beleza</span>
+<span class="scoop-eyebrow">flagra nº 2</span>
+<h3 class="scoop-title">Ágata: metade vermelha, metade preta, 100% mistério</h3>
+<div class="scoop-meta"><span class="dot"></span><span>há 15 min</span>•<span>Fonte: corredor</span></div>
+<p class="scoop-body">
+Atraso na aula? Disseram “ônibus”. Vazou que foi <strong>retoque no banheiro da Camily</strong>.
+Parceria capilar ou pacto secreto? Somente o espelho sabe.
+</p>
+<div class="scoop-footer">
+<span class="xoxo">XOXO</span>
+<a class="readmore" href="#">Ler mais</a>
+</div>
+</article>
+
+<article class="scoop-card">
+<span class="scoop-tag">Amizade?</span>
+<span class="scoop-eyebrow">flagra nº 3</span>
+<h3 class="scoop-title">Davi & Camily: arrays de cochichos</h3>
+<div class="scoop-meta"><span class="dot"></span><span>há 32 min</span>•<span>Fonte: sala 3</span></div>
+<p class="scoop-body">
+<strong>Melhores amigos</strong> no código e no intervalo. Cochichos durante arrays não eram sobre Java.
+Tag &lt;amizade&gt; vai fechar… ou abrir um novo atributo?
+</p>
+<div class="scoop-footer">
+<span class="xoxo">XOXO</span>
+<a class="readmore" href="#">Ler mais</a>
+</div>
+</article>
+
+<article class="scoop-card">
+<span class="scoop-tag">Silêncio</span>
+<span class="scoop-eyebrow">flagra nº 4</span>
+<h3 class="scoop-title">Ana Ju corrige, a sala congela</h3>
+<div class="scoop-meta"><span class="dot"></span><span>há 1 h</span>•<span>Fonte: print no grupo</span></div>
+<p class="scoop-body">
+Óculos ovais, postura séria: <strong>corrigiu o professor</strong> e estava certa. O gelo
+foi tanto que até a <em>Jennifer Quadros</em> perdeu o trono de “pesar o clima”.
+</p>
+<div class="scoop-footer">
+<span class="xoxo">XOXO</span>
+<a class="readmore" href="#">Ler mais</a>
+</div>
+</article>
+
+<article class="scoop-card">
+<span class="scoop-tag">Dupla</span>
+<span class="scoop-eyebrow">flagra nº 5</span>
+<h3 class="scoop-title">Bernardo & Nicolas: inseparáveis por contrato?</h3>
+<div class="scoop-meta"><span class="dot"></span><span>há 2 h</span>•<span>Fonte: observador</span></div>
+<p class="scoop-body">
+Pausa sincronizada até pro banheiro. Amizade blindada ou sociedade não declarada?
+Quando um compila, o outro roda.
+</p>
+<div class="scoop-footer">
+<span class="xoxo">XOXO</span>
+<a class="readmore" href="#">Ler mais</a>
+</div>
+</article>
+
+<article class="scoop-card">
+<span class="scoop-tag">Trama</span>
+<span class="scoop-eyebrow">flagra nº 6</span>
+<h3 class="scoop-title">Carlos & Christian: parecidos, distantes</h3>
+<div class="scoop-meta"><span class="dot"></span><span>há 2 h</span>•<span>Fonte: corredor</span></div>
+<p class="scoop-body">
+<strong>Christian é boliviano</strong>, <strong>Carlos</strong> tem a mesma vibe — mas <em>nunca se falam</em>.
+Coincidência genética ou estudo de caso social?
+</p>
+<div class="scoop-footer">
+<span class="xoxo">XOXO</span>
+<a class="readmore" href="#">Ler mais</a>
+</div>
+</article>
+
+<article class="scoop-card">
+<span class="scoop-tag">Osasco</span>
+<span class="scoop-eyebrow">flagra nº 7</span>
+<h3 class="scoop-title">Éder & Jennifer Orquestra: o lanche que some</h3>
+<div class="scoop-meta"><span class="dot"></span><span>há 3 h</span>•<span>Fonte: fila da cantina</span></div>
+<p class="scoop-body">
+Ele compra com ela, <strong>divide com a sala</strong> e às vezes nem come.
+Generosidade gourmet… ou recado não verbal?
+</p>
+<div class="scoop-footer">
+<span class="xoxo">XOXO</span>
+<a class="readmore" href="#">Ler mais</a>
+</div>
+</article>
+
+<article class="scoop-card">
+<span class="scoop-tag">Temperamento</span>
+<span class="scoop-eyebrow">flagra nº 8</span>
+<h3 class="scoop-title">Isabelly: baixinha, brava e respeitada</h3>
+<div class="scoop-meta"><span class="dot"></span><span>há 4 h</span>•<span>Fonte: sala</span></div>
+<p class="scoop-body">
+Dizem que até o professor pede “com licença” para ver o código.
+Pequena no tamanho, <strong>grande no <em>commit</em></strong>.
+</p>
+<div class="scoop-footer">
+<span class="xoxo">XOXO</span>
+<a class="readmore" href="#">Ler mais</a>
+</div>
+</article>
+
+<article class="scoop-card">
+<span class="scoop-tag">Aura</span>
+<span class="scoop-eyebrow">flagra nº 9</span>
+<h3 class="scoop-title">Jefferson: psicólogo ou monge?</h3>
+<div class="scoop-meta"><span class="dot"></span><span>há 5 h</span>•<span>Fonte: auditório</span></div>
+<p class="scoop-body">
+Calmaria absoluta. <strong>Ele sabe quem gosta de quem</strong> e
+só espera o momento de soltar a bomba — ou a palavra “respira”.
+</p>
+<div class="scoop-footer">
+<span class="xoxo">XOXO</span>
+<a class="readmore" href="#">Ler mais</a>
+</div>
+</article>
+
+<article class="scoop-card">
+<span class="scoop-tag">Climão</span>
+<span class="scoop-eyebrow">flagra nº 10</span>
+<h3 class="scoop-title">Jennifer Quadros: a rainha do silêncio</h3>
+<div class="scoop-meta"><span class="dot"></span><span>há 5 h</span>•<span>Fonte: sussurro</span></div>
+<p class="scoop-body">
+Uma frase, um eclipse. Quando <strong>Jennifer Quadros</strong> fala, a sala entra em modo
+“<em>mute</em> forçado”.
+</p>
+<div class="scoop-footer">
+<span class="xoxo">XOXO</span>
+<a class="readmore" href="#">Ler mais</a>
+</div>
+</article>
+
+<article class="scoop-card">
+<span class="scoop-tag">Coração</span>
+<span class="scoop-eyebrow">flagra nº 11</span>
+<h3 class="scoop-title">Jennifer Orquestra ama… até demais?</h3>
+<div class="scoop-meta"><span class="dot"></span><span>há 6 h</span>•<span>Fonte: feed</span></div>
+<p class="scoop-body">
+A timeline não mente: <strong>amor em nível hard</strong>. É fofo — e rende assunto.
+Será que tem plot por trás da serenata?
+</p>
+<div class="scoop-footer">
+<span class="xoxo">XOXO</span>
+<a class="readmore" href="#">Ler mais</a>
+</div>
+</article>
+
+<article class="scoop-card">
+<span class="scoop-tag">Anjo</span>
+<span class="scoop-eyebrow">flagra nº 12</span>
+<h3 class="scoop-title">Júlia Emanoella, boazinha “até demais”</h3>
+<div class="scoop-meta"><span class="dot"></span><span>há 6 h</span>•<span>Fonte: geral</span></div>
+<p class="scoop-body">
+Impossível falar mal — dizem. Mas onde há perfeição, há curiosidade.
+Anjo de luz com senha admin?
+</p>
+<div class="scoop-footer">
+<span class="xoxo">XOXO</span>
+<a class="readmore" href="#">Ler mais</a>
+</div>
+</article>
+
+<article class="scoop-card">
+<span class="scoop-tag">Gótica suave</span>
+<span class="scoop-eyebrow">flagra nº 13</span>
+<h3 class="scoop-title">Letícya: calma, gênio e preto fosco</h3>
+<div class="scoop-meta"><span class="dot"></span><span>há 7 h</span>•<span>Fonte: laboratório</span></div>
+<p class="scoop-body">
+Inteligência em tom escuro. Enquanto a sala fala, <strong>Letícya</strong> pensa — e compila.
+</p>
+<div class="scoop-footer">
+<span class="xoxo">XOXO</span>
+<a class="readmore" href="#">Ler mais</a>
+</div>
+</article>
+
+<article class="scoop-card">
+<span class="scoop-tag">Afasto</span>
+<span class="scoop-eyebrow">flagra nº 14</span>
+<h3 class="scoop-title">Pedro & Yuri: de inseparáveis a “visto por último”</h3>
+<div class="scoop-meta"><span class="dot"></span><span>há 8 h</span>•<span>Fonte: corredor</span></div>
+<p class="scoop-body">
+O duo sumiu do duo. Bug na amizade ou <em>merge</em> mal-feito?
+A build social quebrou.
+</p>
+<div class="scoop-footer">
+<span class="xoxo">XOXO</span>
+<a class="readmore" href="#">Ler mais</a>
+</div>
+</article>
+
+<article class="scoop-card">
+<span class="scoop-tag">Seleção</span>
+<span class="scoop-eyebrow">flagra nº 15</span>
+<h3 class="scoop-title">Wellington: fala baixo, fala pouco, fala com quem?</h3>
+<div class="scoop-meta"><span class="dot"></span><span>há 9 h</span>•<span>Fonte: intervalo</span></div>
+<p class="scoop-body">
+Conversa com <strong>Tainá</strong> e <strong>Ágata</strong>. Só. Segredo triplo? Eu escuto, vocês decidem.
+</p>
+<div class="scoop-footer">
+<span class="xoxo">XOXO</span>
+<a class="readmore" href="#">Ler mais</a>
+</div>
+</article>
+
+<article class="scoop-card">
+<span class="scoop-tag">Sorriso</span>
+<span class="scoop-eyebrow">flagra nº 16</span>
+<h3 class="scoop-title">Bianca: a diplomata da igreja</h3>
+<div class="scoop-meta"><span class="dot"></span><span>há 9 h</span>•<span>Fonte: pátio</span></div>
+<p class="scoop-body">
+Fala com todos, brilha com muitos. Quem sorri assim também coleciona segredos.
+E alguns vêm direto pra minha caixa.
+</p>
+<div class="scoop-footer">
+<span class="xoxo">XOXO</span>
+<a class="readmore" href="#">Ler mais</a>
+</div>
+</article>
+
+<article class="scoop-card">
+<span class="scoop-tag">Sumidos</span>
+<span class="scoop-eyebrow">flagra nº 17</span>
+<h3 class="scoop-title">Gabriel & Gustavo: quietos demais</h3>
+<div class="scoop-meta"><span class="dot"></span><span>há 10 h</span>•<span>Fonte: grupo</span></div>
+<p class="scoop-body">
+No barraco do WhatsApp, estavam… <em>offline</em>. Coincidência perfeita é quase roteiro.
+</p>
+<div class="scoop-footer">
+<span class="xoxo">XOXO</span>
+<a class="readmore" href="#">Ler mais</a>
+</div>
+</article>
+</section>
+
+<!-- identidade misteriosa -->
+<section id="quem-sou" class="identity" aria-label="Quem publica?">
+<h3>“Quem publica isso?”</h3>
+<p class="mask">
+Eu? Só uma aluna do curso de programação em Java, na instituição PROA. Nada demais.
+<br>Eu só sei porque <strong>vocês me enviam tudo</strong>. Eu compilo, estilizo e… publico.
+</p>
+<p class="hint">Dica: olhe ao redor. Talvez eu esteja a dois assentos de distância. Ou no seu espelho retrovisor do IDE.</p>
+</section>
+</main>
+
+<footer class="wrap">
+<span class="badge-gg">PROA Inside — XOXO</span>
+<span>© 2025 • Upper South Side do Grajaú • Tema: roxo & azul escuro</span>
+</footer>
+</body>
+</html>
