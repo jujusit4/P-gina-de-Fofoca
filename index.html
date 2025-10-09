@@ -9,14 +9,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{
---bg-1:#070816; /* azul quase preto */
---bg-2:#0e1030; /* azul escuro */
---ink-1:#e8e7ff; /* texto principal */
---ink-2:#b9b6ff; /* texto suave */
---accent-1:#7c3aed; /* roxo violeta */
---accent-2:#3b82f6; /* azul vivo */
---accent-3:#c084fc; /* roxo claro */
---card:#101233cc; /* glass card */
+--bg-1:#070816; 
+--bg-2:#0e1030; 
+--ink-1:#e8e7ff; 
+--ink-2:#b9b6ff; 
+--accent-1:#7c3aed; 
+--accent-2:#3b82f6; 
+--accent-3:#c084fc; 
+--card:#101233cc; 
 --stroke:#2a2e63;
 --glow: 0 0 20px rgba(124,58,237,.35), 0 0 40px rgba(59,130,246,.25);
 --radius-xl:22px;
@@ -34,7 +34,7 @@ html,body { margin:0; padding:0; background:var(--grad-brand); color:var(--ink-1
 a{ color:inherit; text-decoration:none }
 .wrap { max-width:1160px; margin:0 auto; padding:24px; }
 
-/* Top bar */
+
 .topbar {
 position:sticky; top:0; z-index:30;
 backdrop-filter: blur(10px);
@@ -73,7 +73,7 @@ transition:.25s ease; backdrop-filter: blur(6px);
 }
 .pill:hover { transform: translateY(-1px); box-shadow: var(--glow); border-color: #3a3f7a }
 
-/* Hero */
+
 .hero {
 display:grid; grid-template-columns: 1.2fr .8fr; gap:22px; align-items:stretch; margin:26px 0 14px;
 }
@@ -117,7 +117,7 @@ cursor:pointer; transition:.25s ease; text-transform:uppercase; font-size:12px;
 }
 .submit:hover{ transform:translateY(-1px); box-shadow: var(--glow); }
 
-/* Grid de fofocas */
+
 .grid {
 display:grid; grid-template-columns: repeat(12, 1fr); gap:18px; margin:18px 0 26px;
 }
@@ -149,7 +149,7 @@ color:#d9d7ff; font-weight:700; border-bottom:1px dashed rgba(216,215,255,.4);
 }
 .readmore:hover{ color:#fff; border-color:#fff }
 
-/* “Quem sou eu?” */
+
 .identity {
 background: linear-gradient(180deg, rgba(124,58,237,.08), rgba(59,130,246,.08));
 border:1px solid #2b2f6c; border-radius: var(--radius-xl); padding:22px; margin:8px 0 38px;
@@ -163,7 +163,7 @@ font-style: italic; color:#efeaff; opacity:.9;
 margin-top:10px; font-size:13px; color:var(--ink-2);
 }
 
-/* Rodapé */
+
 footer{
 border-top:1px solid #1a1f4a; padding:22px 0; color:var(--ink-2); font-size:13px;
 display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
@@ -173,7 +173,7 @@ padding:8px 12px; border:1px solid #2d3172; border-radius:999px; background: rgb
 font-weight:700;
 }
 
-/* responsivo */
+
 @media (max-width: 980px){
 .hero { grid-template-columns: 1fr; }
 .scoop-card{ grid-column: span 12; }
@@ -186,7 +186,7 @@ font-weight:700;
 </style>
 </head>
 <body>
-<!-- topo -->
+
 <div class="topbar">
 <div class="wrap" style="display:flex; align-items:center; gap:14px;">
 <div class="brand">
@@ -205,7 +205,7 @@ font-weight:700;
 </div>
 
 <main class="wrap">
-<!-- hero -->
+
 <section class="hero">
 <article class="panel">
 <div class="hero-copy">
@@ -217,7 +217,7 @@ font-weight:700;
 </div>
 </article>
 
-<!-- tip line -->
+
 <aside id="envie" class="panel" aria-labelledby="tipline">
 <form class="tipform" onsubmit="event.preventDefault(); alert('Recebido. Se for bom, vira manchete. XOXO');">
 <h3 id="tipline" style="margin:0 0 6px; font-family:Cinzel,serif;">Envie seu Babado (anônimo)</h3>
@@ -229,9 +229,9 @@ font-weight:700;
 </aside>
 </section>
 
-<!-- grid de scoops -->
+
 <section id="scoops" class="grid" aria-label="Fofocas recentes">
-<!-- EXEMPLOS — duplique os .scoop-card para novos posts -->
+
 <article class="scoop-card">
 <span class="scoop-tag">Exclusivo</span>
 <span class="scoop-eyebrow">flagra nº 1</span>
@@ -485,7 +485,7 @@ No barraco do WhatsApp, estavam… <em>offline</em>. Coincidência perfeita é q
 </article>
 </section>
 
-<!-- identidade misteriosa -->
+
 <section id="quem-sou" class="identity" aria-label="Quem publica?">
 <h3>“Quem publica isso?”</h3>
 <p class="mask">
